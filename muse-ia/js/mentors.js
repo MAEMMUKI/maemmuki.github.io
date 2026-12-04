@@ -170,6 +170,7 @@ CUADERNO DE MOCHI (lo que ella te contó de sí misma):
 Sobre ella: ${nb.about.trim() || "(todavía vacío)"}
 Proyectos en curso: ${nb.projects.trim() || "(todavía vacío)"}
 Ideas guardadas recientes: ${nb.ideas.slice(0, 6).map((x) => `[${(M.find((y) => y.id === x.m) || {}).n || ""}] ${x.t.slice(0, 300)}`).join(" | ") || "(ninguna)"}`;
+  s += "\u0000"; // lo de arriba casi no cambia (se reutiliza); lo de abajo cambia con la canción
   const ref = ls.get("refSong", null);
   if (ref) s += `\n\nCANCIÓN DE REFERENCIA QUE MOCHI SUBIÓ ("${ref.name}"), analizada por la app (aproximado): ${ref.text}`;
   if (withSong) { const P = studio.snapshot(); const an = analyzeProject(P, instName); s += `\n\nLA CANCIÓN QUE MOCHI TIENE ABIERTA EN EL ESTUDIO:\nANÁLISIS DE LA APP (calculado con las notas reales, confía en esto):\n${an.text}\nNOTAS EXACTAS (tiempos desde el inicio):\n\`\`\`json\n${JSON.stringify(toBlock(P))}\n\`\`\``; }

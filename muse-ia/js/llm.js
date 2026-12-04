@@ -28,17 +28,18 @@ export async function mode() { if (await getSample()) return "claude"; if (apiKe
 export async function ask({ system, msgs, onText, signal, web = false, deep = false, _plain = false }) {
   const smp = await getSample();
   if (smp) {
-    const m = msgs.map((x) => ({ ...x })); m[0] = { role: "user", content: system + "\n\n---\n\n" + m[0].content };
+    const m = msgs.map((x) => ({ ...x })); m[0] = { role: "user", content: system.replace("\u0000", "") + "\n\n---\n\n" + m[0].content };
     const r = await smp(m, { cache: false, signal, onText, modelTier: deep ? "complex" : "default" });
     return { text: r.text, truncated: r.truncated, searched: 0 };
   }
   const c = await getClient();
   if (!c) { const e = new Error("sin conexión"); e.code = "no_llm"; throw e; }
+  const [stat, dyn] = system.split("\u0000"); const sys = [{ type: "text", text: stat, cache_control: { type: "ephemeral" } }, ...(dyn && dyn.trim() ? [{ type: "text", text: dyn }] : [])];
   let messages = msgs.map((x) => ({ role: x.role, content: x.content })), text = "", searched = 0, truncated = false, safe = !_plain;
   try {
     for (let turn = 0; turn < 4; turn++) {
       const stream = c.beta.messages.stream({
-        model: MODEL, max_tokens: 16000, system,
+        model: MODEL, max_tokens: 16000, system: sys,
         output_config: { effort: deep ? "high" : "medium" },
         ...(safe ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {}),
         ...(web ? { tools: [{ type: "web_search_20260209", name: "web_search", max_uses: 4 }] } : {}),
