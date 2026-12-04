@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#18141c">
+</head>
+<body>
+<title>Muse IA Estudio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: un estudio de bolsillo, cálido y directo
+   IDEA una consola/groovebox: rack de pedales de efectos y un teclado real
+   PICTURE en Voz, el trazo de afinación en vivo (tu voz vs. la nota corregida); en Instrumentos, el teclado grande
+   COLOUR blanco puro, tinta casi negra, rojo de grabación, verde azulado de corrección, amarillo de acento
+   TYPE Archivo (títulos) + Inter (texto)
+   LAYOUT laptop: picture arriba, controles y rack en dos columnas; teléfono: picture, botones grandes, rack apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--panel:light-dark(#f4f2ef,#1c1920);--panel2:light-dark(#ebe7e2,#26222b);--ink:light-dark(#18141c,#f3eff5);--mute:light-dark(#5d5763,#aaa3b0);--line:light-dark(#ddd8d2,#35303a);--rec:#e5372a;--tune:light-dark(#0b7f86,#38c3c9);--acc:#f0b72f;--key:light-dark(#fff,#f2eff4);--keyb:#17131a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.wrap{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:2400px;margin:0 auto}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font:800 20px/1 Archivo,sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--rec);display:inline-block}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:none;border:0;background:none;padding:9px 14px;border-radius:999px;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.power{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;display:flex;gap:8px;align-items:center}
+.power b{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.power.on b{background:#2bb24c}
+main section{padding-block:18px 120px}
+@media(max-width:760px){.brand{font-size:18px}.power{order:2;padding:7px 12px;font-size:14px}nav.tabs{order:3;width:100%}nav.tabs button{padding:7px 10px;font-size:14px}.bar{gap:8px}}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.head h1{font-size:clamp(28px,4vw,40px)}
+.head p{margin:4px 0 0;color:var(--mute);max-width:60ch}
+.fig{position:relative;height:clamp(220px,34vh,340px);background:var(--panel);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.readout{position:absolute;left:16px;top:12px;font:800 clamp(30px,5vw,52px)/1 Archivo,sans-serif;letter-spacing:-.03em}
+.readout small{display:block;font:500 13px/1.4 Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-top:4px}
+.timer{position:absolute;right:64px;top:14px;font:700 22px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.timer.rec{color:var(--rec)}
+.legend{position:absolute;left:16px;bottom:10px;display:flex;gap:14px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.deck{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:14px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:11px 16px;min-height:46px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--mute)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.big{font-size:16px;padding:13px 22px}
+.btn.rec{background:var(--rec);border-color:var(--rec);color:#fff}
+.btn.rec.on{animation:pulse 1s infinite}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--tune);border-color:var(--tune);color:#fff}
+@keyframes pulse{50%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.btn.rec.on{animation:none}}
+.dot{width:12px;height:12px;border-radius:50%;background:currentColor;display:inline-block}
+.sq{width:12px;height:12px;border-radius:2px;background:currentColor;display:inline-block}
+.note{background:light-dark(#fff6df,#2b2414);border:1px solid light-dark(#efd79a,#5a4a22);border-radius:12px;padding:10px 14px;margin-block:10px;font-size:14px}
+.note[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h2{font-size:20px;margin-bottom:8px}
+.card h3{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:500;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.take{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.take b{font-size:16px}
+.take small{color:var(--mute)}
+.ctl{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.6em;align-items:center;gap:8px;margin-block:6px;font-size:14px}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.ctl select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);grid-column:2/4;font-size:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tune) var(--v,50%),var(--line) var(--v,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tune) var(--v,50%),var(--line) var(--v,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.rack{display:grid;gap:10px}
+.pedal{background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--pc,var(--tune));border-radius:12px;padding:10px 12px}
+.pedal.off{opacity:.55}
+.pedal header{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.pedal header b{font-size:15px;margin-right:auto}
+.pedal header button{border:1px solid var(--line);background:var(--panel);border-radius:8px;min-width:34px;height:34px;cursor:pointer;font-weight:600}
+.pedal header .sw{min-width:56px}
+.pedal header .sw[aria-pressed=true]{background:var(--tune);color:#fff;border-color:var(--tune)}
+.pedal p{margin:0 0 4px;font-size:13px;color:var(--mute)}
+.addfx{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.addfx select{flex:1;min-width:12em;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:15px}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.cats .chip{flex:none;white-space:nowrap}
+.insts{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:8px;margin-top:8px}
+.inst{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;text-align:left;cursor:pointer;font-weight:600;font-size:14px;min-height:56px}
+.inst small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.inst[aria-pressed=true]{border-color:var(--rec);box-shadow:inset 0 0 0 2px var(--rec)}
+.kbdock{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--panel2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.kbdock[hidden]{display:none}
+.kbbar{display:flex;align-items:center;gap:8px;padding-block:8px;flex-wrap:wrap}
+.kbbar .name{font:700 15px Archivo,sans-serif;margin-right:auto}
+.kbbar .btn{min-height:40px;padding:8px 12px}
+.keys{position:relative;height:clamp(130px,22vh,200px);touch-action:none;user-select:none;-webkit-user-select:none;margin-bottom:8px}
+.key{position:absolute;top:0;border:1px solid #2a252e;border-radius:0 0 8px 8px;cursor:pointer}
+.key.w{height:100%;background:var(--key);z-index:1}
+.key.b{height:62%;background:var(--keyb);z-index:2;border-color:#000}
+.key.on.w{background:light-dark(#ffd0c9,#ff9b8f)}
+.key.on.b{background:var(--rec)}
+.key span{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12px;color:#6c6670;line-height:1.15}
+.key span b{display:block;font:700 13px Archivo,sans-serif;color:#2a252e}.key.b span{bottom:4px;color:#cfc9d3}.key.b span b{color:#fff}
+.kbhelp{font-size:14px;margin:0 0 8px;max-width:90ch}
+@media(min-width:1600px){.sgrid{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}.roll{height:clamp(420px,62vh,1000px)}.tracks .lane{min-height:56px}}
+section.inst-page{padding-bottom:calc(clamp(130px,22vh,200px) + 120px)}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row input{border:1px solid transparent;background:transparent;font-weight:600;font-size:16px;padding:4px 6px;border-radius:6px;width:100%}
+.row input:focus{border-color:var(--line);background:var(--bg);outline:none}
+.row small{color:var(--mute);padding-left:6px}
+.row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.row .acts .btn{min-height:40px;padding:8px 12px;font-size:14px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.row .acts{justify-content:flex-start}}
+.todo li{margin-bottom:8px}
+.todo b{font-weight:600}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:40;font-weight:500;max-width:min(92vw,520px)}
+.kbdock:not([hidden]) ~ .toast{bottom:calc(clamp(130px,22vh,200px) + 80px)}
+.loadbar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}
+.loadbar i{display:block;height:100%;background:var(--tune);width:0}
+label.sw2{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer}
+input.bpm{width:4.5em;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);text-align:center}
+
+.studio-page{padding-bottom:calc(clamp(130px,22vh,200px) + 120px)}
+body.kbmin .studio-page,body.kbmin section.inst-page{padding-bottom:110px}
+.sbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.sbar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sbar .sp{flex:1 1 0}
+.sbar label{font-size:14px;color:var(--mute)}
+.sbar select,.sbar input.txt,.txt{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);font-size:15px;min-height:42px}
+#pName{min-width:10em;flex:1 1 12em}
+.pos{font:700 20px Archivo,sans-serif;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center}
+.btn.rec2.on{background:var(--rec);border-color:var(--rec);color:#fff}
+.tracks{display:grid;gap:6px;margin-bottom:14px}
+.trk{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr);gap:6px;align-items:stretch}
+.th{display:flex;gap:4px;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--tc,var(--mute));border-radius:10px;padding:4px}
+.trk.sel .th{background:var(--panel2);border-color:var(--ink)}
+.tn{flex:1;border:0;background:none;text-align:left;cursor:pointer;padding:4px 6px;min-width:0}
+.tn b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn small{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms{width:32px;border:1px solid var(--line);background:var(--bg);border-radius:7px;font-weight:700;font-size:13px;cursor:pointer}
+.ms.on{background:var(--acc);border-color:var(--acc);color:#111}
+.ms.so.on{background:var(--tune);border-color:var(--tune);color:#fff}
+.lane{position:relative;min-height:52px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer}
+.trk.sel .lane{border-color:var(--ink)}
+.lane i{position:absolute;height:6px;border-radius:2px;background:var(--tc)}
+.lane i.d{width:4px;height:4px;border-radius:50%}
+.lane u{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.lane .clip{position:absolute;top:8px;bottom:8px;border-radius:6px;background:color-mix(in srgb,var(--tc) 30%,transparent);border:1px solid var(--tc);font-size:12px;font-weight:600;padding:2px 6px;white-space:nowrap;overflow:hidden}
+.lane .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--rec)}
+.lane.add{display:flex;gap:6px;align-items:center;padding:6px;cursor:default;flex-wrap:wrap}
+.lane.add .btn{min-height:38px;padding:6px 12px;font-size:14px}
+.trk.master .th{border-left-color:var(--ink)}
+@media(max-width:600px){.trk{grid-template-columns:minmax(0,1fr)}.lane{min-height:40px}}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:1000px){.sgrid{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}}
+.edhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.tools .btn{min-height:38px;padding:6px 10px;font-size:14px}
+.tools select{border:1px solid var(--line);border-radius:10px;padding:7px 8px;background:var(--bg);min-height:38px}
+.tools .gap{width:8px}
+.roll{position:relative;overflow:auto;height:clamp(300px,46vh,520px);border:1px solid var(--line);border-radius:12px;background:var(--bg);overscroll-behavior:contain}
+.roll canvas{position:sticky;left:0;top:0;display:block;touch-action:none;cursor:crosshair;z-index:1}
+.roll.panning canvas{cursor:grab}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+.dgrid{display:grid;grid-template-columns:6.5em repeat(16,minmax(0,1fr));gap:3px;overflow-x:auto}
+.dn{font-size:12px;color:var(--mute);text-align:center}
+.dl{border:0;background:none;text-align:left;font-size:13px;font-weight:600;cursor:pointer;padding:0 4px;white-space:nowrap}
+.dc{aspect-ratio:1;min-height:24px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;padding:0}
+.dc.beat{background:var(--panel2)}
+.dc.on{background:var(--tc,var(--rec));border-color:var(--tc,var(--rec))}
+.dc.soft{background:color-mix(in srgb,var(--tc,var(--rec)) 45%,var(--bg));border-color:var(--tc,var(--rec))}
+.dc.now{outline:2px solid var(--ink);outline-offset:-2px}
+@media(max-width:600px){.dgrid{grid-template-columns:4.8em repeat(16,minmax(16px,1fr))}.dl{font-size:12px}}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hum .ctl select{grid-column:2/4}
+.hum .deck{margin-block:8px}
+.cp{position:absolute;width:0;height:0;overflow:hidden}
+/* Mentores */
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+@media(min-width:900px){.mgrid{grid-template-columns:minmax(0,4fr) minmax(0,9fr)}}
+.crate{display:flex;flex-direction:column;gap:6px}
+@media(max-width:899px){.crate{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.crate .rec{flex:none;width:auto}.crate .rec span small{display:none}.crate-card .hint{display:none}}
+.rec{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:none;border-radius:14px;padding:6px 10px 6px 6px;cursor:pointer;text-align:left;width:100%}
+.rec:hover{border-color:var(--line)}
+.rec[aria-pressed=true]{background:var(--bg);border-color:var(--ink)}
+.rec b{display:block;font-weight:600}.rec small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.disc{width:44px;height:44px;flex:none}
+.mhead .disc{width:54px;height:54px}
+.disc .spin{transform-origin:50px 50px;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.disc .spin{animation:none}}
+.chat{display:flex;flex-direction:column;min-height:min(72vh,720px)}
+.mhead{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.mhead h2{margin:0}.mhead p{margin:2px 0 0;color:var(--mute);font-size:14px}.mhead div{flex:1}
+.msgs{flex:1;overflow-y:auto;padding:12px 2px;display:flex;flex-direction:column;gap:10px;max-height:62vh;min-height:240px}
+.m{max-width:min(640px,92%);padding:10px 14px;border-radius:16px;font-size:15px}
+.m p{margin:0 0 6px}.m p:last-child{margin-bottom:0}.m ul,.m ol{margin:4px 0 6px;padding-left:20px}.m h4{margin:8px 0 4px;font-size:15px}
+.m.u{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m .acts{margin-top:8px}
+.thinking{color:var(--mute);font-style:italic;margin:0}
+.mempty{margin:auto;text-align:center;max-width:46ch;padding:20px 0}.mempty h3{font-size:22px;margin-bottom:6px}.mempty p{color:var(--mute)}.mempty .chips{justify-content:center}
+.mform{display:flex;gap:8px;align-items:flex-end;padding-top:10px;border-top:1px solid var(--line)}
+.mform textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 14px;min-height:46px;font:inherit;color:inherit}
+.mctx{margin-top:8px;font-size:14px;color:var(--mute)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+.mcard{border:1px solid var(--line);border-left:4px solid var(--acc);background:var(--panel);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:2px}
+.mcard small{color:var(--mute)}
+.row3{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.scol{display:flex;flex-direction:column;gap:14px}
+.adv .edhead select{max-width:50%}
+.advf{display:flex;gap:8px;margin-top:10px}.advf input{flex:1}
+.advout{margin-top:10px;font-size:15px;max-height:60vh;overflow-y:auto}
+.advout:empty{display:none}
+.advout p{margin:0 0 6px}.advout .you{color:var(--mute);font-style:italic}.advout ul,.advout ol{padding-left:20px;margin:4px 0}
+.nb{margin-top:14px}
+.ctl2{display:flex;flex-direction:column;gap:4px;margin-top:8px}.ctl2 label{font-weight:600;font-size:14px}
+.ctl2 textarea{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;resize:vertical}
+.ideas{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.ideas li{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px}.ideas li small{color:var(--mute)}.ideas li p{margin:0 0 4px}
+.mopts{display:flex;flex-wrap:wrap;gap:4px 16px}
+.mcard .warn{color:light-dark(#9a5b00,#f0b72f)}.mcard .ok{color:var(--tune)}.mcard .warn+.btn{align-self:flex-start;margin-top:4px}
+.refbox{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.reft{display:flex;gap:8px;margin-top:8px}.reft label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.reft input{width:5.5em;min-height:36px;padding:6px 8px}
+#refOut{font-size:13px;white-space:pre-line;margin-top:6px}
+.conn{margin-top:14px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.gcard{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.gcard:hover{border-color:var(--ink)}.gcard b{font-family:Archivo,sans-serif}.gcard small{color:var(--mute);font-size:12.5px;line-height:1.35}.gcard .bpm{color:var(--tune)}
+.lessons{margin-top:8px}.lessons summary{cursor:pointer;font-weight:600;font-size:14px}
+.tag{font-size:11px;background:var(--tune);color:#fff;border-radius:999px;padding:1px 7px;vertical-align:middle}
+@media(max-width:600px){#kbMidi,#kbHelp{display:none}}
+</style>
+
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><i></i>Muse IA Estudio</div>
+    <nav class="tabs" aria-label="Secciones">
+      <button type="button" data-tab="estudio" aria-pressed="true">Estudio</button>
+      <button type="button" data-tab="mentores" aria-pressed="false">Mentores</button>
+      <button type="button" data-tab="voz" aria-pressed="false">Voz</button>
+      <button type="button" data-tab="inst" aria-pressed="false">Instrumentos</button>
+      <button type="button" data-tab="takes" aria-pressed="false">Biblioteca</button>
+      <button type="button" data-tab="todo" aria-pressed="false">Pendiente</button>
+    </nav>
+    <button class="power" id="power" type="button"><b></b><span>Encender audio</span></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ESTUDIO -->
+  <section id="tab-estudio" class="wrap studio-page">
+    <div class="card sbar">
+      <div class="grp">
+        <button class="btn dark big" id="sPlay" type="button">▶ Reproducir</button>
+        <button class="btn rec2" id="sRec" type="button" title="Graba en la pista elegida lo que tocas en el teclado"><span class="dot" style="color:var(--rec)"></span><span>Grabar notas</span></button>
+        <button class="btn rec2" id="sVox" type="button" title="Suena tu canción y grabas tu voz encima"><span class="dot" style="color:var(--rec)"></span><span>Grabar voz sobre el beat</span></button>
+        <span class="pos" id="posLbl">1.1</span>
+        <label for="pBpm">BPM</label><input class="bpm" id="pBpm" type="number" min="40" max="220" value="90">
+        <label for="pBars">Compases</label><select id="pBars"><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option><option>48</option><option>64</option></select><span class="hint" id="pDur" style="margin:0"></span>
+        <label class="sw2"><input type="checkbox" id="sMetro"> Metrónomo</label>
+        <button class="btn" id="sUndo" type="button">Deshacer</button>
+        <button class="btn" id="humOpen" type="button">Tararear → notas</button>
+        <button class="btn" id="basOpen" type="button">Básicos y 🎲</button>
+      </div>
+      <div class="sp"></div>
+      <div class="grp" style="width:100%">
+        <select id="pList" aria-label="Mis canciones"></select>
+        <input class="txt" id="pName" aria-label="Nombre de la canción" maxlength="60">
+        <button class="btn" id="pNew" type="button">Nueva</button>
+        <button class="btn" id="pDel" type="button">Borrar</button>
+        <button class="btn" id="expWav" type="button">Descargar canción</button>
+        <button class="btn" id="expMid" type="button">Solo MIDI</button>
+      </div>
+    </div>
+
+    <div class="card bas" id="basCard" hidden style="margin-bottom:12px">
+      <div class="edhead"><h2>Básicos para empezar</h2><button class="btn" id="basClose" type="button">Cerrar</button></div>
+      <p class="hint" style="margin:0 0 8px">Elige un género y te armo acordes, bajo, batería y una idea de melodía. O escribe un tema y te sugiero un ritmo para arrancar.</p>
+      <div class="advf"><input class="txt" id="basTheme" placeholder="Tema: noche lluviosa, desamor, fiesta, algo surreal…" aria-label="Tema de la canción"><button class="btn dark" id="basRandom" type="button">🎲 Sorpréndeme</button><button class="btn" id="basAsk" type="button">Pedírselo a mi mentor</button></div>
+      <div class="row3" style="margin:10px 0"><label class="sw2"><input type="radio" name="basMode" id="basNew" checked> Canción nueva</label><label class="sw2"><input type="radio" name="basMode" id="basAdd"> Agregar a mi canción</label></div>
+      <div class="ggrid" id="basGrid"></div>
+      <p class="hint" id="basMsg" aria-live="polite"></p>
+    </div>
+    <div class="card hum" id="humCard" hidden style="margin-bottom:12px">
+      <div class="edhead"><h2>Tararear → notas</h2><button class="btn" id="hClose" type="button">Cerrar</button></div>
+      <p class="hint" style="margin:0 0 6px">Tararea un bajo o una melodía ("dum-dum", "ta-ta") y la pongo en el piano roll con el instrumento que elijas. Funciona mejor sin música de fondo.</p>
+      <div class="deck">
+        <button class="btn rec" id="hRec" type="button"><span class="dot"></span><span>Tararear ahora</span></button>
+        <label class="btn" for="hFile">Subir audio</label><input id="hFile" type="file" accept="audio/*,video/*" hidden>
+        <select class="txt" id="hTake" aria-label="Usar una grabación"><option value="">Usar una de mis grabaciones…</option></select>
+      </div>
+      <p class="note" id="hMicNote" hidden>El micrófono en vivo no funciona dentro de claude.ai. Graba el tarareo con las notas de voz de tu teléfono y tócale <b>Subir audio</b>. En tu app propia lo podrás tararear directo.</p>
+      <div class="ctl"><label for="hInst">Instrumento</label><select id="hInst"></select></div>
+      <div class="ctl"><label for="hBpm">Velocidad</label><select id="hBpm"><option value="det" id="hBpmDet">el que detecté</option><option value="proj">la de mi canción</option></select></div>
+      <div class="ctl"><label for="hQ">Ajustar a</label><select id="hQ"><option value="1">semicorcheas (1/16, más detalle)</option><option value="2" selected>corcheas (1/8)</option><option value="4">negras (1/4, más simple)</option></select></div>
+      <div class="ctl"><label for="hOct">Octava</label><select id="hOct"><option value="auto">llevarla a la octava del instrumento</option><option value="keep">dejarla como la canté</option></select></div>
+      <p id="hMsg" class="hint" aria-live="polite">Graba, sube un audio o elige una grabación.</p>
+      <div class="row2"><button class="btn dark" id="hGo" type="button" disabled>Poner en el piano roll</button></div>
+    </div>
+
+    <div class="tracks" id="tracks"></div>
+
+    <div class="sgrid">
+      <div class="card">
+        <div class="edhead"><h2 id="edTitle">Pista</h2></div>
+        <p class="empty" id="edEmpty" hidden>Toca una pista de arriba para editarla.</p>
+        <div id="rollWrap" hidden>
+          <div class="tools" id="rTools">
+            <button class="btn" type="button" data-mode="draw" aria-pressed="true">Dibujar</button>
+            <button class="btn" type="button" data-mode="erase" aria-pressed="false">Borrar</button>
+            <button class="btn" type="button" data-mode="pan" aria-pressed="false">Mover vista</button>
+            <span class="gap"></span>
+            <select id="rSnap" aria-label="Largo de nota"><option value="1" selected>1/16</option><option value="2">1/8</option><option value="4">1/4</option><option value="8">1/2</option><option value="16">1 compás</option></select>
+            <button class="btn" type="button" data-a="zout" aria-label="Alejar">−</button><button class="btn" type="button" data-a="zin" aria-label="Acercar">+</button>
+            <button class="btn" type="button" data-a="down" title="Bajar un semitono (la nota elegida o todas)">−½</button><button class="btn" type="button" data-a="up" title="Subir un semitono">+½</button>
+            <button class="btn" type="button" data-a="odown">−8va</button><button class="btn" type="button" data-a="oup">+8va</button>
+            <button class="btn" type="button" data-a="quant">Cuantizar</button>
+            <button class="btn" type="button" data-a="dup">Repetir ×2</button>
+            <button class="btn" type="button" data-a="del">Borrar nota</button>
+            <button class="btn" type="button" data-a="clear">Vaciar</button>
+            <button class="btn" type="button" data-a="hum">Tararear</button>
+          </div>
+          <div class="roll" id="roll"><canvas id="rollCv"></canvas><div id="rollSp"></div></div>
+          <p class="hint">Toca la cuadrícula para poner una nota y arrastra a la derecha para alargarla. Arrastra una nota para moverla; su borde derecho la alarga. Las teclas de la izquierda suenan al tocarlas.</p>
+        </div>
+        <div id="drumWrap" hidden>
+          <div class="tools"><label for="dStyle">Ritmo</label><select id="dStyle"></select><label for="dKit">Sonido</label><select id="dKit"></select><button class="btn" id="bpmApply" type="button" hidden></button></div>
+          <div class="dgrid" id="dgrid"></div>
+          <p class="hint">Un toque = golpe fuerte, otro toque = suave, otro = quitar. El patrón de un compás se repite en toda la canción.</p>
+        </div>
+        <div id="audioWrap" hidden>
+          <div class="ctl"><label for="aTake">Grabación</label><select id="aTake"></select></div>
+          <div class="ctl"><label for="aStart">Empieza en</label><input id="aStart" type="range" min="0" max="63" step="1" value="0"><output id="aStartL"></output></div>
+          <p class="hint" id="aNote"></p>
+        </div>
+      </div>
+      <div class="scol">
+        <div class="card adv">
+          <div class="edhead"><h2 id="advTitle">Consejos</h2><select id="advWho" aria-label="Elegir mentor"></select></div>
+          <p class="hint" style="margin:0 0 8px">Tu mentor escucha la canción que tienes abierta y te propone cambios que puedes escuchar y aplicar.</p>
+          <div class="chips" id="advQuick"></div>
+          <form id="advForm" class="advf"><input class="txt" id="advIn" placeholder="Pregúntale algo de esta canción…" aria-label="Pregunta para tu mentor"><button class="btn dark" id="advGo" type="submit">Preguntar</button></form>
+          <div id="advOut" class="advout" aria-live="polite"></div>
+        </div>
+        <div class="card"><h2>Pista y efectos</h2><div id="insp"></div></div>
+      </div>
+    </div>
+    <div class="cp" aria-hidden="true"><i id="cp-line" style="color:var(--line)"></i><i id="cp-panel" style="color:var(--panel)"></i><i id="cp-panel2" style="color:var(--panel2)"></i><i id="cp-ink" style="color:var(--ink)"></i><i id="cp-mute" style="color:var(--mute)"></i><i id="cp-bg" style="color:var(--bg)"></i></div>
+  </section>
+
+  <!-- MENTORES -->
+  <section id="tab-mentores" class="wrap" hidden>
+    <div class="card conn" id="connCard" hidden>
+      <div class="edhead"><h2>Conexión de los mentores</h2><span class="hint" id="connState"></span></div>
+      <p class="hint" style="margin:0 0 8px">Fuera de claude.ai, tus mentores usan tu clave de la API de Anthropic. Se guarda solo en este navegador. Cada mensaje cuesta unos centavos de dólar (más si buscan en internet), y en console.anthropic.com puedes poner un límite de gasto.</p>
+      <form id="connForm" class="advf"><input class="txt" id="connKey" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Clave de la API de Anthropic"><button class="btn dark" type="submit">Guardar</button><button class="btn" type="button" id="connDel">Quitar</button></form>
+    </div>
+    <div class="mgrid">
+      <aside class="card crate-card">
+        <h2>Tus mentores</h2>
+        <div id="crate" class="crate"></div>
+        <button class="btn" id="nbOpen" type="button" style="width:100%;margin-top:10px">Mi cuaderno</button>
+        <div class="refbox">
+          <h3>Canción de referencia</h3>
+          <p class="hint" style="margin:2px 0 6px">Sube una canción que te inspire. Saco su BPM, tonalidad, acordes y partes fuertes, y tus mentores la usan para guiarte.</p>
+          <label class="btn sm" for="refFile">Subir canción</label><input id="refFile" type="file" accept="audio/*,video/*" hidden>
+          <div class="reft"><label>Desde <input class="txt" id="refFrom" placeholder="0:00" inputmode="numeric"></label><label>Hasta <input class="txt" id="refTo" placeholder="fin" inputmode="numeric"></label></div>
+          <p class="hint" id="refMsg" aria-live="polite"></p>
+          <div id="refOut"></div>
+        </div>
+        <p class="hint">Son IAs inspiradas en lo que se conoce públicamente de cada artista. Te hablan como amigos, pero no son las personas reales.</p>
+      </aside>
+      <div class="card chat">
+        <div class="mhead" id="mHead"></div>
+        <div class="msgs" id="mMsgs" aria-live="polite"></div>
+        <form id="mForm" class="mform">
+          <textarea id="mBox" rows="1" placeholder="Escríbele…" aria-label="Mensaje"></textarea>
+          <button class="btn dark" id="mSend" type="submit">Enviar</button>
+        </form>
+        <details class="lessons"><summary>Clases</summary><div class="chips" id="mLessons" style="margin-top:6px"></div></details>
+        <div class="mopts"><label class="sw2 mctx"><input type="checkbox" id="mCtx" checked> Que escuche mi canción del Estudio</label><label class="sw2 mctx"><input type="checkbox" id="mDeep"> Pensar más a fondo (más lento)</label><label class="sw2 mctx" id="mWebL" hidden><input type="checkbox" id="mWeb" checked> Que busquen en internet</label></div>
+      </div>
+    </div>
+    <div class="card nb" id="nbCard" hidden>
+      <div class="edhead"><h2>Mi cuaderno</h2><span class="hint">Todos tus mentores lo leen antes de hablar contigo.</span></div>
+      <div class="ctl2"><label for="nbAbout">Sobre mí</label><textarea id="nbAbout" rows="3" placeholder="Quién eres, qué te inspira, qué quieres lograr…"></textarea></div>
+      <div class="ctl2"><label for="nbProj">En qué estoy trabajando</label><textarea id="nbProj" rows="3" placeholder="Tu canción de ahora, tu próximo proyecto…"></textarea></div>
+      <h3 style="margin-top:12px">Ideas guardadas</h3>
+      <ul id="nbIdeas" class="ideas"></ul>
+    </div>
+  </section>
+
+  <!-- VOZ -->
+  <section id="tab-voz" class="wrap" hidden>
+    <div class="head">
+      <div><h1>Tu voz, con efectos</h1><p>Graba o sube tu voz y ponle autotune, distorsión, reverb, eco y más. Los efectos no destruyen la toma: puedes cambiarlos cuando quieras.</p></div>
+    </div>
+    <div class="fig" id="pitchFig">
+      <canvas id="pitchCv"></canvas>
+      <div class="readout"><span id="tNote">—</span><small id="tSub">Canta o reproduce una toma para ver tu afinación</small></div>
+      <div class="timer" id="vTimer">0:00</div>
+      <div class="legend"><span style="--c:var(--rec)">Tu voz</span><span style="--c:var(--tune)">Nota corregida</span></div>
+    </div>
+    <div class="deck">
+      <button class="btn rec big" id="micRec" type="button"><span class="dot"></span><span>Grabar en vivo</span></button>
+      <label class="btn big" for="upload"><span>Subir grabación</span></label>
+      <input id="upload" type="file" accept="audio/*,video/*" hidden>
+      <button class="btn big dark" id="vPlay" type="button" disabled>▶ Reproducir</button>
+      <button class="btn" id="vLoop" type="button" aria-pressed="false">Repetir</button>
+      <button class="btn" id="monitor" type="button" aria-pressed="false" title="Úsalo con audífonos para no hacer acople">Escucharme (audífonos)</button>
+      <label class="sw2"><input type="checkbox" id="metro"> Metrónomo</label>
+      <input class="bpm" id="bpm" type="number" min="40" max="220" value="90" aria-label="BPM"><span>BPM</span>
+    </div>
+    <p class="note" id="micNote" hidden></p>
+    <div class="grid2">
+      <div class="card">
+        <h2>Toma activa</h2>
+        <div class="take" id="vTake"><span class="empty">Todavía no hay toma. Graba o sube un audio (nota de voz del teléfono, mp3, m4a, wav…).</span></div>
+        <h2 style="margin-top:16px">Presets de voz</h2>
+        <div class="chips" id="vPresets"></div>
+      </div>
+      <div class="card">
+        <h2>Cadena de efectos</h2>
+        <div class="rack" id="vRack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUMENTOS -->
+  <section id="tab-inst" class="wrap inst-page" hidden>
+    <div class="head">
+      <div><h1>Instrumentos</h1><p>Toca en pantalla, con el teclado de la computadora (A W S E D F T G Y H U J K · Z/X cambian octava) o con un teclado MIDI. Cada instrumento tiene su propia cadena de efectos.</p></div>
+      <button class="btn" id="midiBtn" type="button">Conectar teclado MIDI</button>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Elige instrumento</h2>
+        <div class="cats" id="cats"></div>
+        <div class="insts" id="insts"></div>
+      </div>
+      <div class="card">
+        <h2 id="iName">Piano de cola</h2>
+        <div class="loadbar" id="iLoad" hidden><i></i></div>
+        <div id="iCtl"></div>
+        <h2 style="margin-top:14px">Presets de efectos</h2>
+        <div class="chips" id="iPresets"></div>
+        <h2 style="margin-top:14px">Cadena de efectos</h2>
+        <div class="rack" id="iRack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRABACIONES -->
+  <section id="tab-takes" class="wrap" hidden>
+    <div class="head"><div><h1>Biblioteca</h1><p>Todo lo que haces se guarda solo en este navegador. Haz una copia de seguridad de vez en cuando y guárdala en tu Drive o tu PC: con ella recuperas todo, también en otro dispositivo.</p></div></div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="deck" style="margin:0"><button class="btn dark" id="libBackup" type="button">Descargar copia de seguridad</button><label class="btn" for="libRestore">Restaurar una copia</label><input id="libRestore" type="file" accept=".zip,application/zip" hidden></div>
+      <p class="hint" id="libState"></p>
+    </div>
+    <h2 style="margin:6px 0 10px">Mis canciones</h2>
+    <div class="list" id="libSongs"></div>
+    <h2 style="margin:22px 0 10px">Mis grabaciones</h2>
+    <div class="list" id="takeList"></div>
+  </section>
+
+  <!-- PENDIENTE -->
+  <section id="tab-todo" class="wrap" hidden>
+    <div class="head"><div><h1>Lo que viene</h1><p>Tu página propia está en itsmaemuki.com/muse-ia. Ahí funcionan el micrófono en vivo, el teclado MIDI y la búsqueda en internet de los mentores.</p></div></div>
+    <div class="grid2">
+      <div class="card todo">
+        <h2>Ya está</h2>
+        <ul>
+          <li><b>Estudio tipo FL:</b> pistas, piano roll, batería, hasta 64 compases, tararear a notas, grabar voz sobre el beat, exportar WAV y MIDI.</li>
+          <li><b>Mentores:</b> Rosalía, Pharrell, Labrinth, Jungkook, Suga, Kanye y Timbaland, con análisis de tu canción, clases, canción de referencia y cuaderno.</li>
+          <li><b>Voz:</b> autotune, armonías (coro con tu voz), celestial, distorsión extrema y más.</li>
+          <li><b>Biblioteca</b> con copia de seguridad.</li>
+        </ul>
+      </div>
+      <div class="card todo">
+        <h2>Siguientes ideas</h2>
+        <ul id="todoOwn">
+          <li><b>Guardar en la nube</b> para ver lo mismo en el teléfono y en el PC sin pasar la copia a mano.</li>
+          <li><b>Instalarla como app</b> con su ícono.</li>
+          <li><b>Kits de batería con samples reales</b> y más pianos.</li>
+          <li><b>Secciones</b> (intro, verso, coro) que se puedan copiar y ordenar.</li>
+          <li><b>Lo que tú pidas</b> al probarla.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:18px">Créditos: sonidos de instrumentos de <a href="https://github.com/nbrosowsky/tonejs-instruments" target="_blank" rel="noopener">tonejs-instruments</a> (Nicholaus Brosowsky, CC BY 3.0) y motor de audio <a href="https://tonejs.github.io" target="_blank" rel="noopener">Tone.js</a> (MIT).</p>
+  </section>
+</main>
+
+<div class="kbdock" id="kbdock" hidden>
+  <div class="wrap">
+    <div class="kbbar">
+      <span class="name" id="kbName">Piano de cola</span>
+      <button class="btn" id="kbToggle" type="button" aria-expanded="true">Ocultar teclado</button>
+      <button class="btn" id="octDn" type="button" aria-label="Bajar octava">− Oct</button>
+      <span id="octLbl">Do3</span>
+      <button class="btn" id="octUp" type="button" aria-label="Subir octava">+ Oct</button>
+      <button class="btn rec" id="iRec" type="button"><span class="dot"></span><span>Grabar</span></button>
+      <button class="btn" id="kbMidi" type="button">Conectar MIDI</button>
+      <button class="btn" id="kbHelp" type="button" aria-expanded="false">¿Qué tecla es?</button>
+    </div>
+    <p class="kbhelp" id="kbHelpTxt" hidden>En el teclado del computador: <b>A S D F G H J K L Ñ</b> son las teclas blancas (A = Do, S = Re, D = Mi…), y <b>W E T Y U O P</b> las negras (sostenidos). <b>Z</b> baja una octava y <b>X</b> la sube. Cada tecla de abajo muestra su letra y su nota. Con un piano MIDI conectado por USB, toca <b>Conectar MIDI</b>: suena el instrumento de la pista elegida y el pedal de sustain funciona.</p>
+    <div class="keys" id="keys"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="vendor/Tone.js"></script>
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
