@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mónica Morales · Alta Peluquería</title>
+<meta name="description" content="Alta Peluquería Mónica Morales · MM Hair Repair 911 · Reparación capilar a domicilio">
+<meta property="og:title" content="Mónica Morales · Alta Peluquería">
+<meta property="og:description" content="Reparación capilar de lujo, en la comodidad de tu hogar.">
+<meta name="theme-color" content="#fbf8f2">
+<link rel="icon" href="../mm-assets/logo-oro.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{--ivory:#fbf8f2;--pearl:#f4efe6;--ink:#2a241c;--soft:#7a6f61;--line:#e8dcc4;
+  --g1:#7a5a1e;--g2:#c9a24f;--g3:#f6e3a1;--g4:#b8892f;
+  --gold:linear-gradient(115deg,#8a6420 0%,#c9a24f 22%,#f8e7a8 42%,#c99b3e 58%,#f3dc92 76%,#9b7226 100%)}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:"Jost",system-ui,sans-serif;color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(120% 60% at 50% -10%,#fff 0%,rgba(255,255,255,0) 60%),
+    repeating-linear-gradient(115deg,rgba(201,162,79,.045) 0 1px,transparent 1px 22px),
+    radial-gradient(80% 50% at 100% 100%,#f1e7d3 0%,transparent 70%);}
+/* ---------- intro: tijeras cortan la cinta ---------- */
+.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--ivory);transition:opacity .8s ease .2s}
+.intro.done{opacity:0;pointer-events:none}
+.ribbon{position:absolute;left:0;right:0;top:50%;height:16px;transform:translateY(-50%);display:flex}
+.ribbon i{flex:1;background:var(--gold);background-size:200% 100%;box-shadow:0 4px 14px -6px rgba(120,90,30,.6);transition:transform 1s cubic-bezier(.6,0,.4,1),opacity 1s}
+.intro.cut .ribbon i:first-child{transform:translate(-30%,40vh) rotate(-24deg);opacity:0}
+.intro.cut .ribbon i:last-child{transform:translate(30%,40vh) rotate(24deg);opacity:0}
+.sc{position:absolute;top:50%;left:-140px;width:120px;height:120px;transform:translateY(-50%);animation:travel 1.35s cubic-bezier(.5,0,.3,1) forwards .35s}
+.sc .b1{transform-origin:60px 60px;animation:snipA .27s ease-in-out 5 .35s}
+.sc .b2{transform-origin:60px 60px;animation:snipB .27s ease-in-out 5 .35s}
+@keyframes travel{to{left:calc(50% - 60px)}}
+@keyframes snipA{50%{transform:rotate(-16deg)}}
+@keyframes snipB{50%{transform:rotate(16deg)}}
+.intro .hint{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+/* ---------- tarjeta ---------- */
+canvas#glitter{position:fixed;inset:0;z-index:15;pointer-events:none}
+.deco{position:fixed;z-index:0;opacity:.12;pointer-events:none;color:var(--g4)}
+.deco.d1{width:120px;top:9%;left:-28px;animation:float 9s ease-in-out infinite}
+.deco.d2{width:90px;bottom:12%;right:-20px;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+main{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+.card{position:relative;background:linear-gradient(180deg,#fffdf9,#fbf6ec);border-radius:28px;padding:34px 22px 26px;text-align:center;
+  box-shadow:0 1px 0 #fff inset,0 40px 70px -40px rgba(110,80,30,.55),0 0 0 1px rgba(201,162,79,.35)}
+.card::before{content:"";position:absolute;inset:8px;border-radius:22px;border:1px solid transparent;background:var(--gold) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;position:absolute;left:20px;right:20px;top:18px}
+.lng{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:#fff}
+.lng button{font:500 11px "Jost";letter-spacing:.08em;border:0;background:none;color:var(--soft);padding:6px 9px;border-radius:999px;cursor:pointer}
+.lng button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ic-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink);cursor:pointer}
+.ic-btn svg{width:16px;height:16px}
+.logo{width:132px;height:132px;margin:18px auto 6px;position:relative}
+.logo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(150,110,40,.25));animation:breathe 6s ease-in-out infinite}
+.logo::after{content:"";position:absolute;inset:-10%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,240,190,.9) 78%,transparent 86%);
+  -webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 92%,transparent 94%);mask:radial-gradient(closest-side,transparent 86%,#000 88%,#000 92%,transparent 94%);animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.03)}}
+.foil{background:var(--gold);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.name{font-family:"Pinyon Script",cursive;font-size:52px;line-height:1.05;margin-top:2px;padding:0 4px}
+.brand{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:var(--g1);margin-top:4px}
+.sub{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin-top:6px}
+.line{display:flex;align-items:center;gap:10px;justify-content:center;margin:18px auto 14px;color:var(--g2)}
+.line::before,.line::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--g2),transparent)}
+.line svg{width:18px;height:18px}
+.tagline{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;line-height:1.35;color:var(--ink);padding:0 6px}
+.chipsrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 4px}
+.chipsrow span{font-size:11.5px;letter-spacing:.08em;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;color:var(--soft)}
+/* botones */
+.save{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:22px 0 0;border:0;cursor:pointer;
+  font:600 14px "Jost";letter-spacing:.16em;text-transform:uppercase;color:#2a1d07;padding:17px;border-radius:16px;background:var(--gold);background-size:200% 100%;
+  box-shadow:0 14px 26px -14px rgba(140,100,30,.8),0 1px 0 rgba(255,255,255,.6) inset;transition:transform .15s}
+.save:active{transform:scale(.98)}
+.save svg{width:19px;height:19px}
+.save::after,.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.q{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:11.5px;font-weight:500;letter-spacing:.04em;background:none;border:0;cursor:pointer;font-family:inherit}
+.q span.i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);position:relative;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 16px -12px rgba(120,90,30,.5)}
+.q span.i::before{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1px;background:var(--gold);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.q svg{width:21px;height:21px;color:var(--g1)}
+.q:active span.i,.q:hover span.i{transform:translateY(-3px) rotate(-6deg);box-shadow:0 14px 22px -12px rgba(120,90,30,.6)}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:14px 16px;margin-top:10px;font:500 15px "Jost";cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.985)}
+.btn .bi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#fbf1d6,#efd9a2);color:var(--g1);flex:none}
+.btn .bi svg{width:19px;height:19px}
+.btn b{display:block;font-weight:500}
+.btn small{display:block;color:var(--soft);font-size:12.5px;margin-top:1px}
+.btn .ch{margin-left:auto;color:var(--g2)}
+.btn.web{background:linear-gradient(135deg,#2a241c,#3b3024);color:#fbf3df;border-color:#3b3024}
+.btn.web small{color:#cbb995}.btn.web .bi{background:var(--gold);color:#2a1d07}
+.btn.web::after{animation-duration:3.6s}
+/* antes / después */
+.sec{margin-top:24px;text-align:left}
+.sec h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;text-align:center}
+.sec p.lead{text-align:center;color:var(--soft);font-size:13.5px;margin:4px 0 12px}
+.ba{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;user-select:none;touch-action:pan-y;box-shadow:0 20px 40px -24px rgba(90,60,20,.6);cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .tagL,.ba .tagR{position:absolute;top:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:999px;color:var(--ink)}
+.ba .tagL{left:12px}.ba .tagR{right:12px;background:var(--gold);color:#2a1d07}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--gold)}
+.ba .handle{position:absolute;top:50%;left:var(--x,50%);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 22px -8px rgba(0,0,0,.45),0 0 0 2px #e9cf87}
+.ba .handle svg{width:30px;height:30px}
+.ba.drag .handle svg .b1{transform:rotate(-14deg)}.ba.drag .handle svg .b2{transform:rotate(14deg)}
+.ba .handle svg .b1,.ba .handle svg .b2{transform-origin:60px 60px;transition:transform .15s}
+/* servicios */
+.svc{display:grid;gap:8px}
+.svc details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.svc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 0;font-weight:500}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary::after{content:"+";margin-left:auto;color:var(--g2);font-size:20px;line-height:1;transition:transform .2s}
+.svc details[open] summary::after{transform:rotate(45deg)}
+.svc summary i{font-style:normal;color:var(--g2)}
+.svc p{color:var(--soft);font-size:14px;line-height:1.5;padding:0 0 14px}
+.home{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#fff8e6,#f6e9c8);border:1px solid #ecd9a6;border-radius:16px;padding:14px 16px;margin-top:14px}
+.home svg{width:30px;height:30px;color:var(--g1);flex:none}
+.home b{display:block}.home small{color:var(--soft)}
+footer{text-align:center;margin-top:24px;font-size:11px;letter-spacing:.14em;color:var(--soft)}
+footer a{color:inherit}
+/* hoja agendar */
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,22,10,.35);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .in{width:min(460px,100%);background:var(--ivory);border-radius:26px 26px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sheet.on .in{transform:none}
+.sheet h4{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;text-align:center}
+.sheet p{text-align:center;color:var(--soft);font-size:14px;margin:4px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:500 15px "Jost";color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--g2);background:#fff8e8;box-shadow:0 0 0 2px #f1dfae inset}
+.opt i{font-style:normal;color:var(--g2)}
+.sheet .save{margin-top:14px}
+.close{display:block;margin:12px auto 0;background:none;border:0;color:var(--soft);font:inherit;font-size:14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f8e7a8"/><stop offset="1" stop-color="#a77a2c"/></linearGradient></defs></svg>
+<!-- intro -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="ribbon"><i></i><i></i></div>
+  <svg class="sc" viewBox="0 0 120 120" aria-hidden="true">
+    <g class="b1"><path d="M60 60 L116 50 L118 56 L62 64 Z" fill="url(#gg)"/><circle cx="34" cy="78" r="13" fill="none" stroke="url(#gg)" stroke-width="6"/><path d="M44 70 L60 60" stroke="url(#gg)" stroke-width="7"/></g>
+    <g class="b2"><path d="M60 60 L116 70 L118 64 L62 56 Z" fill="url(#gg)"/><circle cx="34" cy="42" r="13" fill="none" stroke="url(#gg)" stroke-width="6"/><path d="M44 50 L60 60" stroke="url(#gg)" stroke-width="7"/></g>
+    <circle cx="60" cy="60" r="3.5" fill="#6b4c15"/>
+  </svg>
+  <p class="hint">Alta Peluquería</p>
+</div>
+<canvas id="glitter" aria-hidden="true"></canvas>
+<svg class="deco d1" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M60 60 L116 50 M60 60 L116 70"/><circle cx="34" cy="78" r="13"/><circle cx="34" cy="42" r="13"/><path d="M44 70 L60 60 M44 50 L60 60"/></g></svg>
+<svg class="deco d2" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="50" width="100" height="16" rx="4"/><path d="M18 66v26M28 66v26M38 66v26M48 66v26M58 66v26M68 66v26M78 66v26M88 66v26M98 66v26"/></g></svg>
+
+<main>
+  <article class="card">
+    <div class="top">
+      <div class="lng" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+      <button class="ic-btn" type="button" id="share" aria-label="Compartir / Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+    </div>
+    <div class="logo"><img src="../mm-assets/logo-oro.png" alt="Logo Alta Peluquería Mónica Morales"></div>
+    <h1 class="name foil">Mónica Morales</h1>
+    <p class="brand">Alta Peluquería</p>
+    <p class="sub">MM Hair Repair 911</p>
+    <div class="line"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/></svg></div>
+    <p class="tagline" data-es="Tu melena nutrida, brillante y larga… en la comodidad de tu hogar." data-en="Nourished, shiny, long hair… in the comfort of your home.">Tu melena nutrida, brillante y larga… en la comodidad de tu hogar.</p>
+    <div class="chipsrow"><span data-es="Cabello quebradizo" data-en="Brittle hair">Cabello quebradizo</span><span data-es="Reseco" data-en="Dry">Reseco</span><span data-es="Dañado por químicos" data-en="Chemical damage">Dañado por químicos</span><span data-es="Rebelde" data-en="Frizzy">Rebelde</span></div>
+
+    <button class="save" type="button" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3M14 10h4M14 13h3"/></svg><span data-es="Guardar contacto" data-en="Save contact">Guardar contacto</span></button>
+
+    <div class="quick">
+      <a class="q" href="tel:+19737577057"><span class="i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 3.5l3 .5 1.3 4-2 1.6a12 12 0 0 0 5.5 5.5l1.6-2 4 1.3.5 3a2 2 0 0 1-2.1 2.1A17 17 0 0 1 4.5 5.6 2 2 0 0 1 6.6 3.5z"/></svg></span><span data-es="Llamar" data-en="Call">Llamar</span></a>
+      <a class="q" href="https://wa.me/19737577057" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.6 7.6 0 1 1 12 19.5zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7.9-.3.2-.5.1a6.2 6.2 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z"/></svg></span>WhatsApp</a>
+      <a class="q" href="https://www.instagram.com/mm_hairrepair_911/" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor"/></svg></span>Instagram</a>
+      <a class="q" href="mailto:altapeluqueria.mm2019@gmail.com"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span><span data-es="Correo" data-en="Email">Correo</span></a>
+    </div>
+
+    <button class="btn" type="button" id="book"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><b data-es="Agendar mi cita" data-en="Book my appointment">Agendar mi cita</b><small data-es="Elige tu servicio y te escribo por WhatsApp" data-en="Pick your service, I'll reply on WhatsApp">Elige tu servicio y te escribo por WhatsApp</small></span><span class="ch">›</span></button>
+    <a class="btn" href="https://www.facebook.com/mm_hairrepair_911" target="_blank" rel="noopener"><span class="bi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></span><span><b>Facebook</b><small>mm_hairrepair_911</small></span><span class="ch">›</span></a>
+    <a class="btn web" href="../alta-peluqueria-mm/"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></span><span><b data-es="Ver mi página web" data-en="Visit my website">Ver mi página web</b><small data-es="Servicios, resultados y más" data-en="Services, results and more">Servicios, resultados y más</small></span><span class="ch">›</span></a>
+
+    <div class="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span><b data-es="Servicio a domicilio" data-en="Home service">Servicio a domicilio</b><small data-es="Te atiendo en tu casa, con precios súper accesibles." data-en="I come to your home, at very accessible prices.">Te atiendo en tu casa, con precios súper accesibles.</small></span></div>
+
+    <section class="sec">
+      <h3 data-es="Antes y después" data-en="Before & after">Antes y después</h3>
+      <p class="lead" data-es="Desliza las tijeras ✂︎" data-en="Slide the scissors ✂︎">Desliza las tijeras ✂︎</p>
+      <div class="ba" id="ba" role="slider" aria-label="Comparar antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+        <img src="../mm-assets/antes.jpg" alt="Cabello antes del tratamiento">
+        <img class="after" src="../mm-assets/despues.jpg" alt="Cabello después del tratamiento">
+        <span class="tagL" data-es="Antes" data-en="Before">Antes</span><span class="tagR" data-es="Después" data-en="After">Después</span>
+        <span class="bar"></span>
+        <span class="handle"><svg viewBox="0 0 120 120"><g class="b1"><path d="M60 60 L116 50 L118 56 L62 64 Z" fill="url(#gg)"/><circle cx="34" cy="78" r="13" fill="none" stroke="url(#gg)" stroke-width="7"/><path d="M44 70 L60 60" stroke="url(#gg)" stroke-width="8"/></g><g class="b2"><path d="M60 60 L116 70 L118 64 L62 56 Z" fill="url(#gg)"/><circle cx="34" cy="42" r="13" fill="none" stroke="url(#gg)" stroke-width="7"/><path d="M44 50 L60 60" stroke="url(#gg)" stroke-width="8"/></g></svg></span>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3 data-es="¿Cómo está tu cabello?" data-en="How's your hair?">¿Cómo está tu cabello?</h3>
+      <p class="lead" data-es="Toca para ver cómo te ayudo" data-en="Tap to see how I can help">Toca para ver cómo te ayudo</p>
+      <div class="svc">
+        <details><summary><i>✦</i><span data-es="Quebradizo" data-en="Brittle">Quebradizo</span></summary><p data-es="Reparación profunda para devolverle fuerza y elasticidad, y que deje de romperse." data-en="Deep repair to restore strength and elasticity so it stops breaking.">Reparación profunda para devolverle fuerza y elasticidad, y que deje de romperse.</p></details>
+        <details><summary><i>✦</i><span data-es="Reseco" data-en="Dry">Reseco</span></summary><p data-es="Nutrición e hidratación intensa para un cabello suave y con brillo." data-en="Intense nourishment and hydration for soft, shiny hair.">Nutrición e hidratación intensa para un cabello suave y con brillo.</p></details>
+        <details><summary><i>✦</i><span data-es="Maltratado por químicos" data-en="Chemically damaged">Maltratado por químicos</span></summary><p data-es="Recuperación del cabello dañado por tintes, decoloraciones y alisados." data-en="Recovery for hair damaged by color, bleach and straightening.">Recuperación del cabello dañado por tintes, decoloraciones y alisados.</p></details>
+        <details><summary><i>✦</i><span data-es="Rebelde o con frizz" data-en="Frizzy or unruly">Rebelde o con frizz</span></summary><p data-es="Control del frizz para una melena manejable, lisa y brillante." data-en="Frizz control for smooth, manageable, shiny hair.">Control del frizz para una melena manejable, lisa y brillante.</p></details>
+      </div>
+    </section>
+
+    <footer><span data-es="Tarjeta digital por" data-en="Digital card by">Tarjeta digital por</span> <a href="https://maemmuki.github.io/" target="_blank" rel="noopener">Maemuki</a></footer>
+  </article>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="in">
+    <h4 id="shT" data-es="Agenda tu cita" data-en="Book your appointment">Agenda tu cita</h4>
+    <p data-es="¿Qué necesita tu cabello?" data-en="What does your hair need?">¿Qué necesita tu cabello?</p>
+    <div class="opts" id="opts"></div>
+    <button class="save" type="button" id="send"><span data-es="Enviar por WhatsApp" data-en="Send on WhatsApp">Enviar por WhatsApp</span></button>
+    <button class="close" type="button" id="closeSheet" data-es="Cerrar" data-en="Close">Cerrar</button>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WA = '19737577057';
+let lang = 'es';
+try { const s = localStorage.getItem('mmLang'); lang = s || ((navigator.language||'').toLowerCase().startsWith('es') ? 'es' : 'en'); } catch(e) {}
+
+/* ---- intro ---- */
+const intro = $('intro');
+const endIntro = () => { intro.classList.add('cut'); setTimeout(() => { intro.classList.add('done'); burst(innerWidth/2, innerHeight/2, 60); }, 650); setTimeout(() => intro.remove(), 1700); };
+let seenIntro = false; try { seenIntro = sessionStorage.getItem('mmIntro'); sessionStorage.setItem('mmIntro', 1); } catch(e) {}
+if (reduce || seenIntro) intro.remove(); else { setTimeout(endIntro, 1750); intro.addEventListener('click', endIntro, {once:true}); }
+
+/* ---- idioma ---- */
+function setLang(l){ lang = l; document.documentElement.lang = l;
+  document.querySelectorAll('[data-es]').forEach(n => n.textContent = n.getAttribute('data-' + l));
+  document.querySelectorAll('.lng button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  try { localStorage.setItem('mmLang', l); } catch(e) {} renderOpts(); }
+document.querySelectorAll('.lng button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+
+/* ---- guardar contacto (con logo) ---- */
+$('save').addEventListener('click', async e => {
+  burst(e.clientX, e.clientY, 30);
+  let photo = '';
+  try { const blob = await fetch('../mm-assets/logo-vcard.jpg').then(r => r.blob());
+    photo = await new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); }); } catch(err) {}
+  const L = ['BEGIN:VCARD','VERSION:3.0','N:Morales;Mónica;;;','FN:Mónica Morales','ORG:Alta Peluquería Mónica Morales','TITLE:' + (lang==='en' ? 'Hair repair specialist' : 'Especialista en reparación capilar'),
+    'TEL;TYPE=CELL,VOICE:+19737577057','EMAIL;TYPE=WORK:altapeluqueria.mm2019@gmail.com','URL:' + location.href.split('#')[0],
+    'X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/mm_hairrepair_911/','NOTE:MM Hair Repair 911 · ' + (lang==='en' ? 'Home service' : 'Servicio a domicilio')];
+  if (photo) L.push('PHOTO;ENCODING=b;TYPE=JPEG:' + photo);
+  L.push('END:VCARD');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], {type:'text/vcard;charset=utf-8'})); a.download = 'Monica-Morales.vcf';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+});
+$('share').addEventListener('click', () => {
+  const u = location.href.split('#')[0];
+  if (navigator.share) navigator.share({title:'Mónica Morales · Alta Peluquería', url:u}).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(u);
+});
+
+/* ---- agendar ---- */
+const SERV = [
+  {es:'Reparación de cabello quebradizo', en:'Brittle hair repair'},
+  {es:'Nutrición para cabello reseco', en:'Treatment for dry hair'},
+  {es:'Cabello maltratado por químicos', en:'Chemically damaged hair'},
+  {es:'Control de frizz / cabello rebelde', en:'Frizz control'},
+  {es:'No sé, quiero una evaluación', en:"Not sure, I'd like an assessment"}
+];
+let chosen = 0;
+function renderOpts(){ $('opts').innerHTML = SERV.map((s,i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="${i===chosen}"><i>✦</i>${s[lang]}</button>`).join(''); }
+$('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; chosen = +b.dataset.i; renderOpts(); });
+$('book').addEventListener('click', () => { $('sheet').classList.add('on'); });
+$('closeSheet').addEventListener('click', () => $('sheet').classList.remove('on'));
+$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') $('sheet').classList.remove('on'); });
+$('send').addEventListener('click', e => {
+  burst(e.clientX, e.clientY, 30);
+  const s = SERV[chosen][lang];
+  const msg = lang === 'en' ? `Hi Mónica! I'd like to book an appointment for: ${s}.` : `¡Hola Mónica! Quiero agendar una cita para: ${s}.`;
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+});
+
+/* ---- antes / después con tijeras ---- */
+(() => {
+  const ba = $('ba'); let drag = false;
+  const set = x => { const r = ba.getBoundingClientRect(); const p = Math.max(2, Math.min(98, (x - r.left) / r.width * 100)); ba.style.setProperty('--x', p + '%'); ba.setAttribute('aria-valuenow', Math.round(p)); };
+  ba.addEventListener('pointerdown', e => { drag = true; ba.classList.add('drag'); ba.setPointerCapture(e.pointerId); set(e.clientX); });
+  ba.addEventListener('pointermove', e => { if (drag) set(e.clientX); });
+  ['pointerup','pointercancel'].forEach(ev => ba.addEventListener(ev, () => { drag = false; ba.classList.remove('drag'); }));
+  ba.addEventListener('keydown', e => { const v = +ba.getAttribute('aria-valuenow'); const r = ba.getBoundingClientRect();
+    if (e.key === 'ArrowLeft') set(r.left + r.width * (v - 5) / 100); if (e.key === 'ArrowRight') set(r.left + r.width * (v + 5) / 100); });
+  // pequeña demostración al verlo por primera vez
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting && !reduce) { io.disconnect(); let t = 0; const r = ba.getBoundingClientRect();
+    const tick = () => { t += 1/60; const p = 50 + Math.sin(t * 2.2) * 28 * Math.max(0, 1 - t/2.6); ba.style.setProperty('--x', p + '%'); if (t < 2.6 && !drag) requestAnimationFrame(tick); }; requestAnimationFrame(tick); } }, {threshold:.6});
+  io.observe(ba);
+})();
+
+/* ---- brillos dorados al tocar ---- */
+const cv = $('glitter'), cx = cv.getContext('2d'); const dpr = devicePixelRatio || 1; let P = [];
+const fit = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }; fit(); addEventListener('resize', fit);
+function burst(x, y, n){ if (reduce) return; for (let k = 0; k < n; k++) { const a = Math.random() * 6.28, s = 1 + Math.random() * 4;
+  P.push({x:x*dpr, y:y*dpr, vx:Math.cos(a)*s*dpr, vy:Math.sin(a)*s*dpr - 1.5*dpr, r:(1 + Math.random()*2.6)*dpr, life:0, max:50 + Math.random()*40, star:Math.random() < .35, rot:Math.random()*6}); } if (P.length === n) requestAnimationFrame(tick); }
+function star(x, y, r, rot){ cx.save(); cx.translate(x, y); cx.rotate(rot); cx.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .35 : r * 1.6; const a = i * Math.PI / 4; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } cx.closePath(); cx.fill(); cx.restore(); }
+function tick(){ cx.clearRect(0, 0, cv.width, cv.height);
+  P = P.filter(p => p.life < p.max);
+  for (const p of P) { p.life++; p.x += p.vx; p.y += p.vy; p.vy += .07 * dpr; p.vx *= .985; const a = 1 - p.life / p.max;
+    const g = cx.createLinearGradient(p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r); g.addColorStop(0, `rgba(138,100,32,${a})`); g.addColorStop(.5, `rgba(248,231,168,${a})`); g.addColorStop(1, `rgba(201,155,62,${a})`);
+    cx.fillStyle = g; if (p.star) star(p.x, p.y, p.r, p.rot += .1); else { cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); } }
+  if (P.length) requestAnimationFrame(tick); }
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.ba')) burst(e.clientX, e.clientY, 14); });
+
+setLang(lang);
+</script>
+</body>
+</html>
