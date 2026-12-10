@@ -229,9 +229,15 @@ try { const s = localStorage.getItem('mmLang'); lang = s || ((navigator.language
 
 /* ---- intro ---- */
 const intro = $('intro');
-const endIntro = () => { intro.classList.add('cut'); setTimeout(() => { intro.classList.add('done'); burst(innerWidth/2, innerHeight/2, 60); }, 650); setTimeout(() => intro.remove(), 1700); };
-let seenIntro = false; try { seenIntro = sessionStorage.getItem('mmIntro'); sessionStorage.setItem('mmIntro', 1); } catch(e) {}
-if (reduce || seenIntro) intro.remove(); else { setTimeout(endIntro, 1750); intro.addEventListener('click', endIntro, {once:true}); }
+/* las tijeras cortan la cinta SIEMPRE: cada vez que se abre o se vuelve a la tarjeta */
+const introTpl = intro.cloneNode(true);
+const playIntro = el => {
+  let ended = false;
+  const end = () => { if (ended) return; ended = true; el.classList.add('cut'); setTimeout(() => { el.classList.add('done'); burst(innerWidth/2, innerHeight/2, 60); }, 650); setTimeout(() => el.remove(), 1700); };
+  setTimeout(end, 1750); el.addEventListener('click', end, {once:true});
+};
+playIntro(intro);
+addEventListener('pageshow', e => { if (e.persisted) { const el = introTpl.cloneNode(true); document.body.appendChild(el); playIntro(el); } });
 
 /* ---- idioma ---- */
 function setLang(l){ lang = l; document.documentElement.lang = l;
