@@ -123,6 +123,23 @@ main{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:calc(18px
 .final .save{margin-top:6px}
 .ig{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--g1);text-decoration:none;font-size:14px;font-weight:500}
 .ig svg{width:18px;height:18px}
+.hv{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px -18px rgba(90,62,16,.55);background:#111;aspect-ratio:9/16}
+.hv video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(20,14,6,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 13px/1 inherit;cursor:pointer}
+.snd svg{width:17px;height:17px}.snd .w{display:none}.snd.on .x{display:none}.snd.on .w{display:block}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gi{position:relative;flex:0 0 42%;aspect-ratio:9/14;border-radius:16px;overflow:hidden;border:1px solid var(--line);padding:0;background:#eee;scroll-snap-align:start;cursor:pointer}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}
+.gi .pl{position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.85);color:var(--g1);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.gi .pl svg{width:20px;height:20px;margin-left:2px}
+.gi .tg{position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:999px;font-size:11px;letter-spacing:.04em;color:#3b2a0a;background:linear-gradient(135deg,#fbf1d6,#e9cf86)}
+.gi .tg.p{color:#fff;background:rgba(20,14,6,.6)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,8,4,.92);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lbin{max-width:min(440px,100%);max-height:100%;display:grid;place-items:center}
+.lbin video,.lbin img{max-width:100%;max-height:calc(100vh - 90px);border-radius:16px;display:block}
+.lbx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .svc{display:grid;gap:8px}
 .svc details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px}
 .svc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 0;font-weight:500}
@@ -196,6 +213,15 @@ footer a{color:inherit}
 
     <div class="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span><b data-es="Servicio a domicilio" data-en="Home service">Servicio a domicilio</b><small data-es="Te atiendo en tu casa, con precios súper accesibles." data-en="I come to your home, at very accessible prices.">Te atiendo en tu casa, con precios súper accesibles.</small></span></div>
 
+    <section class="sec reel">
+      <h3 data-es="Resultados reales" data-en="Real results">Resultados reales</h3>
+      <p class="lead" data-es="Así queda el cabello de mis clientas" data-en="This is how my clients' hair looks">Así queda el cabello de mis clientas</p>
+      <div class="hv">
+        <video id="mainVid" src="../mm-assets/principal.mp4" poster="../mm-assets/principal.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <button class="snd" type="button" id="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span data-es="Activar sonido" data-en="Sound on">Activar sonido</span></button>
+      </div>
+    </section>
+
     <section class="sec">
       <h3 data-es="Antes y después" data-en="Before & after">Antes y después</h3>
       <p class="lead" data-es="Desliza las tijeras ✂︎" data-en="Slide the scissors ✂︎">Desliza las tijeras ✂︎</p>
@@ -206,6 +232,12 @@ footer a{color:inherit}
         <span class="bar"></span>
         <span class="handle"><svg viewBox="0 0 120 120"><g class="b1"><path d="M60 60 L116 50 L118 56 L62 64 Z" fill="url(#gg)"/><circle cx="34" cy="78" r="13" fill="none" stroke="url(#gg)" stroke-width="7"/><path d="M44 70 L60 60" stroke="url(#gg)" stroke-width="8"/></g><g class="b2"><path d="M60 60 L116 70 L118 64 L62 56 Z" fill="url(#gg)"/><circle cx="34" cy="42" r="13" fill="none" stroke="url(#gg)" stroke-width="7"/><path d="M44 50 L60 60" stroke="url(#gg)" stroke-width="8"/></g></svg></span>
       </div>
+    </section>
+
+    <section class="sec">
+      <h3 data-es="Más resultados" data-en="More results">Más resultados</h3>
+      <p class="lead" data-es="Desliza y toca para ver" data-en="Swipe and tap to watch">Desliza y toca para ver</p>
+      <div class="gal"><button class="gi" type="button" data-k="img" data-src="../mm-assets/foto-liso.jpg"><img src="../mm-assets/foto-liso.jpg" alt="" loading="lazy"><span class="tg" data-es="Resultado" data-en="Result">Resultado</span></button><button class="gi" type="button" data-k="vid" data-src="../mm-assets/r-liso-largo.mp4"><img src="../mm-assets/r-liso-largo.jpg" alt="" loading="lazy"><i class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i><span class="tg" data-es="Resultado" data-en="Result">Resultado</span></button><button class="gi" type="button" data-k="vid" data-src="../mm-assets/r-brillo.mp4"><img src="../mm-assets/r-brillo.jpg" alt="" loading="lazy"><i class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i><span class="tg" data-es="Resultado" data-en="Result">Resultado</span></button><button class="gi" type="button" data-k="img" data-src="../mm-assets/foto-balayage.jpg"><img src="../mm-assets/foto-balayage.jpg" alt="" loading="lazy"><span class="tg" data-es="Resultado" data-en="Result">Resultado</span></button><button class="gi" type="button" data-k="vid" data-src="../mm-assets/r-movimiento.mp4"><img src="../mm-assets/r-movimiento.jpg" alt="" loading="lazy"><i class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i><span class="tg" data-es="Resultado" data-en="Result">Resultado</span></button><button class="gi" type="button" data-k="vid" data-src="../mm-assets/p-ondulado.mp4"><img src="../mm-assets/p-ondulado.jpg" alt="" loading="lazy"><i class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i><span class="tg p" data-es="En proceso" data-en="In progress">En proceso</span></button><button class="gi" type="button" data-k="vid" data-src="../mm-assets/p-proceso.mp4"><img src="../mm-assets/p-proceso.jpg" alt="" loading="lazy"><i class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i><span class="tg p" data-es="En proceso" data-en="In progress">En proceso</span></button><button class="gi" type="button" data-k="vid" data-src="../mm-assets/p-rescate.mp4"><img src="../mm-assets/p-rescate.jpg" alt="" loading="lazy"><i class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i><span class="tg p" data-es="En proceso" data-en="In progress">En proceso</span></button></div>
     </section>
 
     <section class="sec">
@@ -257,6 +289,8 @@ footer a{color:inherit}
     <button class="close" type="button" id="closeSheet" data-es="Cerrar" data-en="Close">Cerrar</button>
   </div>
 </div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="lbx" type="button" id="lbx" aria-label="Cerrar">×</button><div class="lbin" id="lbin"></div></div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -312,6 +346,22 @@ $('ask').addEventListener('click', e => { burst(e.clientX, e.clientY, 24);
 document.querySelectorAll('.want').forEach(a => a.addEventListener('click', e => { e.preventDefault(); burst(e.clientX, e.clientY, 24);
   openWA(lang === 'en' ? `Hi Mónica! I have ${a.dataset.msgEn} and I'd like to book an appointment.` : `¡Hola Mónica! Tengo ${a.dataset.msg} y quiero agendar una cita.`); }));
 $('book2').addEventListener('click', () => $('book').click());
+
+
+/* ---- video principal y galería ---- */
+const mv = $('mainVid'), snd = $('snd');
+snd.addEventListener('click', () => { mv.muted = !mv.muted; if (!mv.muted) { mv.currentTime = 0; mv.play(); }
+  snd.classList.toggle('on', !mv.muted);
+  const sp = snd.querySelector('span'); sp.dataset.es = mv.muted ? 'Activar sonido' : 'Silenciar'; sp.dataset.en = mv.muted ? 'Sound on' : 'Mute'; sp.textContent = sp.dataset[lang]; });
+if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mv.play().catch(()=>{}); else mv.pause(); }), {threshold:.25}).observe(mv);
+const lbEl = $('lb'), lbin = $('lbin');
+document.querySelectorAll('.gi').forEach(b => b.addEventListener('click', () => {
+  mv.pause();
+  lbin.innerHTML = b.dataset.k === 'vid' ? `<video src="${b.dataset.src}" controls autoplay playsinline></video>` : `<img src="${b.dataset.src}" alt="">`;
+  lbEl.classList.add('on'); }));
+const closeLb = () => { lbEl.classList.remove('on'); lbin.innerHTML = ''; mv.play().catch(()=>{}); };
+$('lbx').addEventListener('click', closeLb);
+lbEl.addEventListener('click', e => { if (e.target === lbEl) closeLb(); });
 
 /* ---- agendar ---- */
 const SERV = [
