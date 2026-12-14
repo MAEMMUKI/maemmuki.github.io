@@ -109,6 +109,20 @@ main{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:calc(18px
 .ba.drag .handle svg .b1{transform:rotate(-14deg)}.ba.drag .handle svg .b2{transform:rotate(14deg)}
 .ba .handle svg .b1,.ba .handle svg .b2{transform-origin:60px 60px;transition:transform .15s}
 /* servicios */
+.want{display:inline-block;margin-top:8px;font-size:13px;font-weight:500;color:var(--g1);text-decoration:none;border-bottom:1px solid currentColor}
+.steps{list-style:none;counter-reset:st;display:grid;gap:10px;padding:0;margin:0}
+.steps li{counter-increment:st;position:relative;padding:12px 14px 12px 54px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:13.5px;color:var(--soft)}
+.steps li::before{content:counter(st);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:17px;color:#fff;background:linear-gradient(135deg,#a77a2c,#e9cf86,#8a6420)}
+.steps b{display:block;color:var(--ink);font-weight:500;font-size:14.5px}
+.why{display:grid;gap:8px}
+.why div{padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fffdf7,#fbf3df);border:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.why i{font-style:normal;color:var(--g2);margin-right:6px}
+.why b{color:var(--ink);font-weight:500}
+.why span{display:block;margin-top:2px}
+.final{text-align:center}
+.final .save{margin-top:6px}
+.ig{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--g1);text-decoration:none;font-size:14px;font-weight:500}
+.ig svg{width:18px;height:18px}
 .svc{display:grid;gap:8px}
 .svc details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px}
 .svc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 0;font-weight:500}
@@ -173,13 +187,12 @@ footer a{color:inherit}
     <div class="quick">
       <a class="q" href="tel:+19737577057"><span class="i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 3.5l3 .5 1.3 4-2 1.6a12 12 0 0 0 5.5 5.5l1.6-2 4 1.3.5 3a2 2 0 0 1-2.1 2.1A17 17 0 0 1 4.5 5.6 2 2 0 0 1 6.6 3.5z"/></svg></span><span data-es="Llamar" data-en="Call">Llamar</span></a>
       <a class="q" href="https://wa.me/19737577057" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.6 7.6 0 1 1 12 19.5zm4.2-5.7c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7.9-.3.2-.5.1a6.2 6.2 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z"/></svg></span>WhatsApp</a>
-      <a class="q" href="https://www.instagram.com/mm_hairrepair_911/" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor"/></svg></span>Instagram</a>
+      <a class="q" href="https://www.instagram.com/mmhairrepairnj/" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor"/></svg></span>Instagram</a>
       <a class="q" href="mailto:altapeluqueria.mm2019@gmail.com"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span><span data-es="Correo" data-en="Email">Correo</span></a>
     </div>
 
     <button class="btn" type="button" id="book"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><b data-es="Agendar mi cita" data-en="Book my appointment">Agendar mi cita</b><small data-es="Elige tu servicio y te escribo por WhatsApp" data-en="Pick your service, I'll reply on WhatsApp">Elige tu servicio y te escribo por WhatsApp</small></span><span class="ch">›</span></button>
-    <a class="btn" href="https://www.facebook.com/mm_hairrepair_911" target="_blank" rel="noopener"><span class="bi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></span><span><b>Facebook</b><small>mm_hairrepair_911</small></span><span class="ch">›</span></a>
-    <a class="btn web" href="../alta-peluqueria-mm/"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></span><span><b data-es="Ver mi página web" data-en="Visit my website">Ver mi página web</b><small data-es="Servicios, resultados y más" data-en="Services, results and more">Servicios, resultados y más</small></span><span class="ch">›</span></a>
+    <button class="btn" type="button" id="ask"><span class="bi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5zm0 17a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.6 7.6 0 1 1 12 19.5z"/></svg></span><span><b data-es="Pregúntame por WhatsApp" data-en="Ask me on WhatsApp">Pregúntame por WhatsApp</b><small data-es="Precios, dudas o mándame una foto de tu cabello" data-en="Prices, questions or send me a photo of your hair">Precios, dudas o mándame una foto de tu cabello</small></span><span class="ch">›</span></button>
 
     <div class="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span><b data-es="Servicio a domicilio" data-en="Home service">Servicio a domicilio</b><small data-es="Te atiendo en tu casa, con precios súper accesibles." data-en="I come to your home, at very accessible prices.">Te atiendo en tu casa, con precios súper accesibles.</small></span></div>
 
@@ -197,13 +210,38 @@ footer a{color:inherit}
 
     <section class="sec">
       <h3 data-es="¿Cómo está tu cabello?" data-en="How's your hair?">¿Cómo está tu cabello?</h3>
-      <p class="lead" data-es="Toca para ver cómo te ayudo" data-en="Tap to see how I can help">Toca para ver cómo te ayudo</p>
+      <p class="lead" data-es="¿Cuál es tu emergencia? Toca y te digo cómo te ayudo" data-en="What's your hair emergency? Tap to see how I help" data-en="Tap to see how I can help">¿Cuál es tu emergencia? Toca y te digo cómo te ayudo</p>
       <div class="svc">
-        <details><summary><i>✦</i><span data-es="Quebradizo" data-en="Brittle">Quebradizo</span></summary><p data-es="Reparación profunda para devolverle fuerza y elasticidad, y que deje de romperse." data-en="Deep repair to restore strength and elasticity so it stops breaking.">Reparación profunda para devolverle fuerza y elasticidad, y que deje de romperse.</p></details>
-        <details><summary><i>✦</i><span data-es="Reseco" data-en="Dry">Reseco</span></summary><p data-es="Nutrición e hidratación intensa para un cabello suave y con brillo." data-en="Intense nourishment and hydration for soft, shiny hair.">Nutrición e hidratación intensa para un cabello suave y con brillo.</p></details>
-        <details><summary><i>✦</i><span data-es="Maltratado por químicos" data-en="Chemically damaged">Maltratado por químicos</span></summary><p data-es="Recuperación del cabello dañado por tintes, decoloraciones y alisados." data-en="Recovery for hair damaged by color, bleach and straightening.">Recuperación del cabello dañado por tintes, decoloraciones y alisados.</p></details>
-        <details><summary><i>✦</i><span data-es="Rebelde o con frizz" data-en="Frizzy or unruly">Rebelde o con frizz</span></summary><p data-es="Control del frizz para una melena manejable, lisa y brillante." data-en="Frizz control for smooth, manageable, shiny hair.">Control del frizz para una melena manejable, lisa y brillante.</p></details>
+        <details><summary><i>✦</i><span data-es="Quebradizo" data-en="Brittle">Quebradizo</span></summary><p data-es="Reparación profunda para devolverle fuerza y elasticidad, y que deje de romperse." data-en="Deep repair to restore strength and elasticity so it stops breaking.">Reparación profunda para devolverle fuerza y elasticidad, y que deje de romperse.</p><a class="want" href="#" data-msg="cabello quebradizo" data-msg-en="brittle hair"><span data-es="Quiero esta solución" data-en="I want this">Quiero esta solución</span> ›</a></details>
+        <details><summary><i>✦</i><span data-es="Reseco" data-en="Dry">Reseco</span></summary><p data-es="Nutrición e hidratación intensa para un cabello suave y con brillo." data-en="Intense nourishment and hydration for soft, shiny hair.">Nutrición e hidratación intensa para un cabello suave y con brillo.</p><a class="want" href="#" data-msg="cabello reseco" data-msg-en="dry hair"><span data-es="Quiero esta solución" data-en="I want this">Quiero esta solución</span> ›</a></details>
+        <details><summary><i>✦</i><span data-es="Maltratado por químicos" data-en="Chemically damaged">Maltratado por químicos</span></summary><p data-es="Recuperación del cabello dañado por tintes, decoloraciones y alisados." data-en="Recovery for hair damaged by color, bleach and straightening.">Recuperación del cabello dañado por tintes, decoloraciones y alisados.</p><a class="want" href="#" data-msg="cabello maltratado por químicos" data-msg-en="chemically damaged hair"><span data-es="Quiero esta solución" data-en="I want this">Quiero esta solución</span> ›</a></details>
+        <details><summary><i>✦</i><span data-es="Rebelde o con frizz" data-en="Frizzy or unruly">Rebelde o con frizz</span></summary><p data-es="Control del frizz para una melena manejable, lisa y brillante." data-en="Frizz control for smooth, manageable, shiny hair.">Control del frizz para una melena manejable, lisa y brillante.</p><a class="want" href="#" data-msg="cabello rebelde / con frizz" data-msg-en="frizzy hair"><span data-es="Quiero esta solución" data-en="I want this">Quiero esta solución</span> ›</a></details>
       </div>
+    </section>
+
+    <section class="sec">
+      <h3 data-es="La alta peluquería llega a tu casa" data-en="High-end hair care, at your home">La alta peluquería llega a tu casa</h3>
+      <p class="lead" data-es="Sin tráfico, sin esperas, a tu ritmo" data-en="No traffic, no waiting, at your pace">Sin tráfico, sin esperas, a tu ritmo</p>
+      <ol class="steps">
+        <li><b data-es="Escríbeme" data-en="Message me">Escríbeme</b><span data-es="Cuéntame cómo está tu cabello por WhatsApp; si quieres, mándame una foto." data-en="Tell me about your hair on WhatsApp; send a photo if you like.">Cuéntame cómo está tu cabello por WhatsApp; si quieres, mándame una foto.</span></li>
+        <li><b data-es="Voy a tu casa" data-en="I come to you">Voy a tu casa</b><span data-es="Acordamos el día y la hora, y llego con todo lo necesario." data-en="We set a day and time, and I bring everything needed.">Acordamos el día y la hora, y llego con todo lo necesario.</span></li>
+        <li><b data-es="Luce tu melena" data-en="Show off your hair">Luce tu melena</b><span data-es="Disfruta un cabello nutrido, brillante y fácil de peinar." data-en="Enjoy nourished, shiny hair that's easy to style.">Disfruta un cabello nutrido, brillante y fácil de peinar.</span></li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <h3 data-es="¿Por qué conmigo?" data-en="Why me?">¿Por qué conmigo?</h3>
+      <div class="why">
+        <div><i>✦</i><b data-es="Especialista en reparación" data-en="Repair specialist">Especialista en reparación</b><span data-es="Recupero la salud de tu cabello, no solo lo peino." data-en="I restore your hair's health, not just style it.">Recupero la salud de tu cabello, no solo lo peino.</span></div>
+        <div><i>✦</i><b data-es="En tu hogar" data-en="At your home">En tu hogar</b><span data-es="Una experiencia de salón, en tu propio espacio." data-en="A salon experience, in your own space.">Una experiencia de salón, en tu propio espacio.</span></div>
+        <div><i>✦</i><b data-es="Precios accesibles" data-en="Accessible prices">Precios accesibles</b><span data-es="Lujo para tu cabello, sin que te cueste un lujo." data-en="Luxury for your hair, without a luxury price.">Lujo para tu cabello, sin que te cueste un lujo.</span></div>
+      </div>
+    </section>
+
+    <section class="sec final">
+      <h3 data-es="Tu cabello merece un rescate" data-en="Your hair deserves a rescue">Tu cabello merece un rescate</h3>
+      <button class="save" type="button" id="book2"><span data-es="Agendar mi cita" data-en="Book my appointment">Agendar mi cita</span></button>
+      <a class="ig" href="https://www.instagram.com/mmhairrepairnj/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor"/></svg><span data-es="Más resultados en @mmhairrepairnj" data-en="More results at @mmhairrepairnj">Más resultados en @mmhairrepairnj</span></a>
     </section>
 
     <footer><span data-es="Tarjeta digital por" data-en="Digital card by">Tarjeta digital por</span> <a href="https://maemmuki.github.io/" target="_blank" rel="noopener">Maemuki</a></footer>
@@ -254,7 +292,7 @@ $('save').addEventListener('click', async e => {
     photo = await new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); }); } catch(err) {}
   const L = ['BEGIN:VCARD','VERSION:3.0','N:Morales;Mónica;;;','FN:Mónica Morales','ORG:Alta Peluquería Mónica Morales','TITLE:' + (lang==='en' ? 'Hair repair specialist' : 'Especialista en reparación capilar'),
     'TEL;TYPE=CELL,VOICE:+19737577057','EMAIL;TYPE=WORK:altapeluqueria.mm2019@gmail.com','URL:' + location.href.split('#')[0],
-    'X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/mm_hairrepair_911/','NOTE:MM Hair Repair 911 · ' + (lang==='en' ? 'Home service' : 'Servicio a domicilio')];
+    'X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/mmhairrepairnj/','NOTE:MM Hair Repair 911 · ' + (lang==='en' ? 'Home service' : 'Servicio a domicilio')];
   if (photo) L.push('PHOTO;ENCODING=b;TYPE=JPEG:' + photo);
   L.push('END:VCARD');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([L.join('\r\n')], {type:'text/vcard;charset=utf-8'})); a.download = 'Monica-Morales.vcf';
@@ -265,6 +303,15 @@ $('share').addEventListener('click', () => {
   if (navigator.share) navigator.share({title:'Mónica Morales · Alta Peluquería', url:u}).catch(() => {});
   else if (navigator.clipboard) navigator.clipboard.writeText(u);
 });
+
+
+/* ---- WhatsApp: preguntar y soluciones ---- */
+const openWA = t => window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+$('ask').addEventListener('click', e => { burst(e.clientX, e.clientY, 24);
+  openWA(lang === 'en' ? 'Hi Mónica! I have a question about my hair:' : '¡Hola Mónica! Tengo una pregunta sobre mi cabello:'); });
+document.querySelectorAll('.want').forEach(a => a.addEventListener('click', e => { e.preventDefault(); burst(e.clientX, e.clientY, 24);
+  openWA(lang === 'en' ? `Hi Mónica! I have ${a.dataset.msgEn} and I'd like to book an appointment.` : `¡Hola Mónica! Tengo ${a.dataset.msg} y quiero agendar una cita.`); }));
+$('book2').addEventListener('click', () => $('book').click());
 
 /* ---- agendar ---- */
 const SERV = [
