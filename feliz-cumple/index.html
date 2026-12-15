@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>¡Feliz cumpleaños, Wardah! 🎂</title>
-<meta name="description" content="Un regalito para ti">
+<title>Happy Birthday, Wardah! 🎂</title>
+<meta name="description" content="A little gift for you">
 <meta name="theme-color" content="#fbe9ef">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Caveat:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
@@ -73,11 +73,11 @@ h1 span{display:block;background:linear-gradient(100deg,#d9668a,#e9a14a 50%,#b97
 <div class="balloons" id="balloons" aria-hidden="true"></div>
 
 <main>
-  <p class="kick">Hoy es un día muy especial…</p>
-  <h1>¡Feliz <span>cumpleaños!</span></h1>
+  <p class="kick">Today is a very special day…</p>
+  <h1>Happy <span>Birthday!</span></h1>
   <p class="name" id="name"></p>
 
-  <div class="cakeWrap" id="cake" role="button" tabindex="0" aria-label="Sopla la vela">
+  <div class="cakeWrap" id="cake" role="button" tabindex="0" aria-label="Blow out the candle">
     <svg viewBox="0 0 240 250" aria-hidden="true">
       <defs>
         <radialGradient id="gl"><stop offset="0" stop-color="#ffd77a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient>
@@ -105,16 +105,16 @@ h1 span{display:block;background:linear-gradient(100deg,#d9668a,#e9a14a 50%,#b97
       <g class="smoke" stroke="#bfb3b8" stroke-width="3" fill="none" stroke-linecap="round"><path d="M120,60 c-8,-10 8,-16 0,-26 c-8,-10 8,-16 0,-26"/></g>
     </svg>
   </div>
-  <p class="hint" id="hint"><span class="pulse">🕯️</span> Pide un deseo y <b>toca la vela</b> para soplarla</p>
+  <p class="hint" id="hint"><span class="pulse">🕯️</span> Make a wish and <b>tap the candle</b> to blow it out</p>
 
   <article class="letter" id="letter" aria-live="polite">
-    <p>¡Feliz cumpleaños, Wardah! 🎂</p>
-    <p>Hoy quiero decirte lo mucho que me alegra haberte conocido y poder compartir contigo cada día.</p>
-    <p>Gracias de corazón por confiar en mí y compartir conmigo algo tan personal tuyo. No sabes lo mucho que significó para mí: me hizo sentir más cómoda aquí, al saber que alguien me comprendía.</p>
-    <p>Eres una persona maravillosa, y de verdad espero que esta amistad siga creciendo con el pasar del tiempo.</p>
-    <p>Te deseo lo mejor a ti y a tu familia, y mucha, mucha felicidad en este nuevo año de vida. ✨</p>
-    <div class="sig">Con cariño, Mariana</div>
-    <div class="hearts"><button class="btn" type="button" id="again">🎉 Más confeti</button><button class="btn ghost" type="button" id="relight">🕯️ Prender la vela</button></div>
+    <p>Happy Birthday, Wardah! 🎂</p>
+    <p>Today I want to tell you how happy I am that I met you, and that I get to share every day with you.</p>
+    <p>Thank you from the bottom of my heart for trusting me and sharing something so personal with me. You have no idea how much it meant to me: knowing that someone understood me made me feel so much more comfortable here.</p>
+    <p>You are a wonderful person, and I truly hope our friendship keeps growing as time goes by.</p>
+    <p>I wish you and your family all the best, and so, so much happiness in this new year of your life. ✨</p>
+    <div class="sig">With love, Mariana</div>
+    <div class="hearts"><button class="btn" type="button" id="again">🎉 More confetti</button><button class="btn ghost" type="button" id="relight">🕯️ Light the candle</button></div>
   </article>
 </main>
 
@@ -122,7 +122,7 @@ h1 span{display:block;background:linear-gradient(100deg,#d9668a,#e9a14a 50%,#b97
 /* ===== Nombre de la cumpleañera (déjalo vacío si no se quiere poner) ===== */
 const NOMBRE = 'Wardah';
 document.getElementById('name').textContent = NOMBRE;
-if (NOMBRE) document.title = '¡Feliz cumpleaños, ' + NOMBRE + '! 🎂';
+if (NOMBRE) document.title = 'Happy Birthday, ' + NOMBRE + '! 🎂';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -171,7 +171,7 @@ function blow() {
   cake.classList.add('out');
   const r = cake.getBoundingClientRect();
   setTimeout(() => { confetti(r.left + r.width/2, r.top + r.height*.25, 220); if (navigator.vibrate) navigator.vibrate([40,60,40]); }, 250);
-  hint.innerHTML = '¡Que se cumpla tu deseo! 💖';
+  hint.innerHTML = 'May your wish come true! 💖';
   setTimeout(() => {
     letter.classList.add('on');
     const ps = letter.querySelectorAll('p');
@@ -187,7 +187,7 @@ cake.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') 
 document.getElementById('again').addEventListener('click', e => confetti(e.clientX, e.clientY, 140));
 document.getElementById('relight').addEventListener('click', () => {
   blown = false; cake.classList.remove('out');
-  hint.innerHTML = '<span class="pulse">🕯️</span> Pide otro deseo y <b>toca la vela</b>';
+  hint.innerHTML = '<span class="pulse">🕯️</span> Make another wish and <b>tap the candle</b>';
   scrollTo({top: 0, behavior: 'smooth'});
 });
 
