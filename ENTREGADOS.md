@@ -11,6 +11,7 @@ Si se cambia el nombre de la carpeta, del repositorio o de la cuenta de GitHub, 
 | /senal-madeline/ | Regalo "Señales" |
 | /senal-ejemplo/ | Ejemplo de "Señales" |
 | /feliz-cumple/ | Tarjeta de cumpleaños |
+| /webs.b/lagranjita/ | Web de La Granjita (repositorio webs.b, no renombrarlo) |
 
 ## Reglas
 1. **Nunca** poner un dominio propio (archivo CNAME) en este repositorio: si el dominio vence, todos estos links se caen.
